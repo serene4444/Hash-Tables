@@ -1,0 +1,64 @@
+Hash Table Collision Comparison Report
+
+Student: Serene Plummer
+UNT ID: sp3155
+Course: CSCE 2110
+Lab: 10
+Date: April 26, 2026
+
+1. Objective
+Observe how collisions are resolved under each hash strategy implemented in the program and compare their behavior using the same dataset and table capacity.
+
+2. Experimental Setup
+- Table capacity: 11
+- Dataset size: 11 keys (full table load)
+- Input keys: 15, 26, 38, 49, 72, 83, 10, 21, 7, 3, 30
+- Strategies tested: Linear Probing, Quadratic Probing, Double Hashing, Mid-Square Hashing
+
+3. Collision Observation by Strategy
+
+3.1 Linear Probing
+- Resolution rule: Probe sequentially as (h(k) + i) mod 11.
+- Observed behavior: Primary clustering occurred. Consecutive occupied slots caused later keys to travel through long runs.
+- Total collisions observed: 8
+- Notable examples: 26 after 15 at home index 4; 38 and 49 chained from home index 5; 21 wrapped from index 10 to index 0.
+
+3.2 Quadratic Probing
+- Resolution rule: Probe as (h(k) + i^2) mod 11.
+- Observed behavior: Probes spread out more than linear probing, reducing long contiguous runs but still producing many collisions at high load.
+- Total collisions observed: 10
+- Notable examples: 49 moved from home 5 to 9; 83 moved from home 6 to 10; 21 moved from home 10 to 3.
+
+3.3 Double Hashing
+- Resolution rule: Probe as (h1(k) + i * h2(k)) mod 11 with h2(k) = 7 - (k mod 7).
+- Observed behavior: Best distribution among division-hash-based methods because different step sizes reduce clustering overlap.
+- Total collisions observed: 8
+- Notable examples: 49 used step 7 to move to index 1; 72 used step 5 to move to index 0; 30 used step 5 to move to index 9.
+
+3.4 Mid-Square Hashing (with linear fallback)
+- Resolution rule: Home slot from middle digits of k^2, then linear probing on collision.
+- Observed behavior: Produced the lowest collision total in this dataset because home positions were more dispersed before fallback probing.
+- Total collisions observed: 6
+- Notable examples: 21 collided at home 1 then moved to 2; 7 collided at home 5 then moved to 10; 30 collided at home 9 then moved to 3.
+
+4. Quantitative Comparison
+
+Strategy               Collisions
+Linear Probing         8
+Quadratic Probing      10
+Double Hashing         8
+Mid-Square + Linear    6
+
+5. Analysis
+1. Mid-Square + Linear had the fewest collisions (6), so it performed best for this specific key set.
+2. Double Hashing matched Linear Probing in collision count (8), but its jumps were more distributed and less cluster-prone.
+3. Quadratic Probing had the highest collision count (10) in this full-table scenario, showing that non-linear probes do not always guarantee fewer collisions for every dataset.
+4. Because the table reached 100% load, all strategies experienced increased collision pressure; differences came from probe-sequence quality.
+
+6. Conclusion
+For this lab dataset and capacity, the observed performance ranking by collision count is:
+1. Mid-Square Hashing (best)
+2. Linear Probing and Double Hashing (tie)
+3. Quadratic Probing (highest collisions)
+
+These results show that collision-resolution effectiveness depends on both the hash method and the key distribution, not just the probing formula alone.
